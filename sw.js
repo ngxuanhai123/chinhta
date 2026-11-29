@@ -1,5 +1,5 @@
-﻿// HiHi Study - Unified Service Worker (Offline Cache & Performance)
-const CACHE_NAME = 'hihi-chinhta-v2.8-neobrutalism';
+﻿// Laterano Study - Unified Service Worker (Offline Cache & Performance)
+const CACHE_NAME = 'hihi-chinhta-v2.9-neobrutalism';
 const CACHE_PREFIX = 'hihi-chinhta-';
 const STATIC_ASSETS = [
   './',
