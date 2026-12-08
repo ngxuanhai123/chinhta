@@ -2887,30 +2887,6 @@ body {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
 
-    function updateFallbackUserUI(user) {
-      if (user && !user.isAnonymous) {
-        if (authEls.nameDisplay) authEls.nameDisplay.textContent = user.name || 'Học viên';
-        if (authEls.logoutWrapper) authEls.logoutWrapper.classList.remove('hidden');
-      } else {
-        if (authEls.nameDisplay) authEls.nameDisplay.textContent = 'Chế độ khách';
-        if (authEls.logoutWrapper) authEls.logoutWrapper.classList.add('hidden');
-      }
-    }
-
-    function setOfflineLeaderboardMessage(message) {
-      authEls.loadingLb.style.display = 'none';
-      authEls.lbBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">${escapeHtml(message)}</td></tr>`;
-    }
-
-    function initOfflineAuthFallback() {
-      if (window.firebaseAuthReady) return;
-      window.saveScoreToFirebase = window.saveScoreToFirebase || function () {};
-      if (authEls.monthDisplay) authEls.monthDisplay.textContent = getMonthKey();
-      setOfflineLeaderboardMessage('Bảng xếp hạng trực tuyến chưa sẵn sàng. Bạn vẫn có thể luyện tập bình thường.');
-      window.currentUser = null;
-      updateFallbackUserUI(null);
-    }
-
     // === 4. LOGIC CHÍNH ===
     
     function applyTheme(themeMode) {
